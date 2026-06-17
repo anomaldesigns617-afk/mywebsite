@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Case Culture — Premium Phone Cases. Street Art Reborn.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --black-soft: #141414;
+    --black-elevated: #1c1c1c;
+    --gold: #d4af37;
+    --gold-bright: #e8c252;
+    --gold-deep: #a8821e;
+    --cream: #f4ecd8;
+    --concrete: #2a2a2a;
+    --paper: #ebe6dc;
+    --red-spray: #e63946;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--cream); font-style: italic; font-weight: 400; }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cart {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    border: 1px solid var(--gold);
+    padding: 0.5rem 1.2rem;
+    background: transparent;
+    transition: all 0.3s;
+  }
+  .nav-cart:hover { background: var(--gold); color: var(--black); }
+
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at top, #1a1a1a 0%, var(--black) 60%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(230, 57, 70, 0.18) 0%, transparent 60%);
+    filter: blur(80px);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 60%);
+    filter: blur(80px);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 2rem;
+    max-width: 1200px;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-tag::before, .hero-tag::after {
+    content: '—';
+    margin: 0 1rem;
+    color: var(--gold-deep);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1.2s 0.5s forwards;
+  }
+  .hero h1 .gold { color: var(--gold); font-style: italic; font-weight: 400; }
+  .hero h1 .marker {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--red-spray);
+    font-size: 0.85em;
+    display: inline-block;
+    transform: rotate(-3deg);
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    color: rgba(244, 236, 216, 0.7);
+    font-weight: 300;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 1.1rem 2.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: 1px solid var(--gold);
+  }
+  .btn-primary:hover {
+    background: var(--gold-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(244, 236, 216, 0.3);
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .brand-bar {
+    background: var(--black-soft);
+    padding: 4rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  .brand-bar img {
+    max-width: 240px;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.15));
+  }
+
+  section { padding: 8rem 3rem; position: relative; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .section-title em { color: var(--gold); font-weight: 400; }
+
+  .collections { max-width: 1400px; margin: 0 auto; }
+
+  .collections-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .collections-header p {
+    max-width: 400px;
+    color: rgba(244, 236, 216, 0.6);
+    font-size: 1rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 3rem;
+  }
+
+  .product-card {
+    background: var(--black-soft);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    border: 1px solid rgba(212, 175, 55, 0.08);
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  .product-image {
+    aspect-ratio: 4/5;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
+    padding: 2.5rem;
+  }
+
+  .case-mockup {
+    width: 60%;
+    aspect-ratio: 9/19;
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 30px 80px rgba(0, 0, 0, 0.7),
+      inset 0 0 0 3px rgba(20, 20, 20, 0.9),
+      inset 0 0 0 4px rgba(212, 175, 55, 0.25);
+    transition: transform 0.6s ease;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .product-card:hover .case-mockup {
+    transform: rotate(-3deg) scale(1.04);
+  }
+
+  .case-mockup::before {
+    content: '';
+    position: absolute;
+    top: 18px; left: 18px;
+    width: 30%;
+    aspect-ratio: 1;
+    background:
+      radial-gradient(circle at 28% 28%, #1a1a1a 0%, #1a1a1a 18%, #2a2a2a 19%, #2a2a2a 24%, transparent 25%),
+      radial-gradient(circle at 72% 28%, #1a1a1a 0%, #1a1a1a 18%, #2a2a2a 19%, #2a2a2a 24%, transparent 25%),
+      radial-gradient(circle at 50% 72%, #1a1a1a 0%, #1a1a1a 18%, #2a2a2a 19%, #2a2a2a 24%, transparent 25%),
+      rgba(0, 0, 0, 0.55);
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  .case-mockup::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 30%, transparent 70%, rgba(255, 255, 255, 0.04) 100%);
+    pointer-events: none;
+  }
+
+  .product-info {
+    padding: 1.75rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+  }
+
+  .product-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    color: var(--cream);
+  }
+
+  .product-artist {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: rgba(244, 236, 216, 0.5);
+    margin-bottom: 1rem;
+  }
+
+  .product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.08);
+  }
+
+  .product-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .product-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: all 0.3s;
+  }
+  .product-card:hover .product-cta { color: var(--gold); }
+
+  .specs {
+    background: linear-gradient(180deg, var(--black) 0%, var(--black-soft) 100%);
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  .specs-inner { max-width: 1300px; margin: 0 auto; }
+  .specs-header { text-align: center; margin-bottom: 5rem; }
+  .specs-header .section-label { justify-content: center; }
+  .specs-header .section-label::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .spec-card {
+    background: var(--black-elevated);
+    border: 1px solid rgba(212, 175, 55, 0.12);
+    padding: 2rem 1.75rem;
+    transition: all 0.3s;
+  }
+  .spec-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+
+  .spec-icon {
+    width: 36px; height: 36px;
+    margin-bottom: 1.25rem;
+    color: var(--gold);
+  }
+
+  .spec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .spec-desc {
+    font-size: 0.92rem;
+    color: rgba(244, 236, 216, 0.6);
+    line-height: 1.6;
+  }
+
+  .specs-fineprint {
+    background: var(--black-elevated);
+    border: 1px solid rgba(212, 175, 55, 0.12);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .fineprint-col h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .fineprint-col h4::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .fineprint-col ul { list-style: none; }
+
+  .fineprint-col li {
+    font-size: 0.95rem;
+    color: rgba(244, 236, 216, 0.7);
+    line-height: 1.7;
+    padding-left: 1.5rem;
+    position: relative;
+    margin-bottom: 0.6rem;
+  }
+
+  .fineprint-col li::before {
+    content: '·';
+    position: absolute;
+    left: 0.5rem;
+    color: var(--gold);
+    font-size: 1.5rem;
+    line-height: 1;
+    top: -2px;
+  }
+
+  .artists { max-width: 1300px; margin: 0 auto; }
+  .artists-header { text-align: center; margin-bottom: 5rem; }
+  .artists-header .section-label { justify-content: center; }
+  .artists-header .section-label::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .artist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .artist-card {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--black-soft);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .artist-card:hover {
+    border-color: var(--gold);
+    background: var(--black-elevated);
+  }
+
+  .artist-portrait {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2.5rem;
+    color: var(--black);
+    border: 2px solid var(--gold);
+  }
+
+  .artist-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: var(--cream);
+  }
+
+  .artist-location {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .artist-bio {
+    font-size: 0.95rem;
+    color: rgba(244, 236, 216, 0.6);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .faq { max-width: 900px; margin: 0 auto; }
+  .faq-header { text-align: center; margin-bottom: 4rem; }
+  .faq-header .section-label { justify-content: center; }
+  .faq-header .section-label::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    padding: 1.75rem 0;
+    cursor: pointer;
+  }
+
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .faq-q::after {
+    content: '+';
+    color: var(--gold);
+    font-size: 1.5rem;
+    font-weight: 300;
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin-top 0.3s;
+    color: rgba(244, 236, 216, 0.65);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    margin-top: 1rem;
+  }
+
+  .cta-banner {
+    background: var(--gold);
+    color: var(--black);
+    text-align: center;
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    mix-blend-mode: multiply;
+  }
+
+  .cta-banner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    position: relative;
+    letter-spacing: -0.02em;
+  }
+  .cta-banner h2 em {
+    font-family: 'Permanent Marker', cursive;
+    font-style: normal;
+    color: var(--black);
+  }
+
+  .cta-banner p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    position: relative;
+    color: rgba(0, 0, 0, 0.75);
+  }
+
+  .cta-banner .btn-primary {
+    background: var(--black);
+    color: var(--gold);
+    border-color: var(--black);
+    position: relative;
+  }
+  .cta-banner .btn-primary:hover { background: var(--black-soft); }
+
+  footer {
+    background: #050505;
+    padding: 5rem 3rem 2rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+  }
+
+  .footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  .footer-brand h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand p {
+    color: rgba(244, 236, 216, 0.5);
+    font-size: 0.95rem;
+    max-width: 320px;
+    line-height: 1.7;
+  }
+
+  .footer-col h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.7rem; }
+  .footer-col a {
+    color: rgba(244, 236, 216, 0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(244, 236, 216, 0.4);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .specs-grid { grid-template-columns: repeat(2, 1fr); }
+    .specs-fineprint { grid-template-columns: 1fr; gap: 2rem; padding: 1.75rem; }
+    .artist-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .collections-header { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 500px) {
+    .specs-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CC <span>Case Culture</span></div>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#specs">Materials</a></li>
+    <li><a href="#artists">Designs</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cart">Cart [0]</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Premium Accessories Est. 2026</div>
+    <h1>
+      The street <span class="gold">in your</span><br />
+      <span class="marker">pocket.</span>
+    </h1>
+    <p class="hero-sub">
+      Phone cases printed with original street art. Flexible TPU build, slim profile, vibrant color — engineered to protect your phone and turn it into something worth looking at.
+    </p>
+    <div class="hero-buttons">
+      <a href="#shop" class="btn btn-primary">Shop the Collection</a>
+      <a href="#specs" class="btn btn-ghost">Materials & Specs</a>
+    </div>
+  </div>
+</section>
+
+<div class="brand-bar">
+  <img src="logo.jpeg" alt="Case Culture — Premium Accessories" />
+</div>
+
+<section id="shop">
+  <div class="collections">
+    <div class="collections-header">
+      <div>
+        <div class="section-label">The Collection</div>
+        <h2 class="section-title">Wearable <em>galleries.</em></h2>
+      </div>
+      <p>Two signature designs. Both available across iPhone and Samsung models. Both built on the same flexible TPU shell, printed in vibrant edge-to-edge color.</p>
+    </div>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-image">
+          <div class="case-mockup" style="background-image: url('design-1.jpeg');"></div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Design 01 · Tag Series</div>
+          <div class="product-name">Wildstyle</div>
+          <div class="product-artist">A study in throw-ups, drips, and overlap — earth tones meet midnight ink.</div>
+          <div class="product-bottom">
+            <span class="product-price">$26.99</span>
+            <span class="product-cta">Add to Cart →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">
+          <div class="case-mockup" style="background-image: url('design-2.jpeg');"></div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Design 02 · NYC Series</div>
+          <div class="product-name">Worldwide</div>
+          <div class="product-artist">Cobalt, violet, and orange spray bursts on a city-block backdrop. Loud on purpose.</div>
+          <div class="product-bottom">
+            <span class="product-price">$26.99</span>
+            <span class="product-cta">Add to Cart →</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="specs" class="specs">
+  <div class="specs-inner">
+    <div class="specs-header">
+      <div class="section-label">Built to Last</div>
+      <h2 class="section-title">Real specs. <em>No fluff.</em></h2>
+    </div>
+
+    <div class="specs-grid">
+
+      <div class="spec-card">
+        <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L4 7v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-5z"/></svg>
+        <div class="spec-title">Impact-Resistant TPU</div>
+        <div class="spec-desc">Made from premium thermoplastic polyurethane with shock-absorbing flex. Designed to take a hit and bounce back.</div>
+      </div>
+
+      <div class="spec-card">
+        <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
+        <div class="spec-title">Slim & Lightweight</div>
+        <div class="spec-desc">Low-profile fit that hugs your phone without bulk. The case disappears in your hand — the design doesn't.</div>
+      </div>
+
+      <div class="spec-card">
+        <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+        <div class="spec-title">Wireless Charging Ready</div>
+        <div class="spec-desc">Slim enough to charge through. Drop your phone on a Qi pad and go — no need to remove the case.</div>
+      </div>
+
+      <div class="spec-card">
+        <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        <div class="spec-title">Vibrant, Crisp Print</div>
+        <div class="spec-desc">Modern printing techniques deliver bright, saturated color that captures every detail of the original artwork.</div>
+      </div>
+
+      <div class="spec-card">
+        <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        <div class="spec-title">Certified Safe</div>
+        <div class="spec-desc">Meets RoHS, REACH, and Intertek standards for lead, cadmium, mercury, and Hexavalent Chromium safety levels.</div>
+      </div>
+
+      <div class="spec-card">
+        <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        <div class="spec-title">Precise Cutouts</div>
+        <div class="spec-desc">Engineered openings for ports, buttons, speakers, and cameras. Full functionality, zero fumbling.</div>
+      </div>
+
+      <div class="spec-card">
+        <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M8 12l3 3 5-6"/></svg>
+        <div class="spec-title">Semi-Transparent Matte</div>
+        <div class="spec-desc">Smooth frosted finish with a soft matte feel. Comfortable grip, no fingerprint smudges, no shine.</div>
+      </div>
+
+      <div class="spec-card">
+        <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>
+        <div class="spec-title">Wide Device Support</div>
+        <div class="spec-desc">Available for a broad range of recent iPhone and Samsung Galaxy models. Select your device at checkout.</div>
+      </div>
+
+    </div>
+
+    <div class="specs-fineprint">
+      <div class="fineprint-col">
+        <h4>Care Instructions</h4>
+        <ul>
+          <li>Clean with a damp cotton or microfiber cloth. Add a drop of dish soap if needed.</li>
+          <li>Keep away from liquids with high alcohol content — they can lift the print.</li>
+          <li>Avoid direct, prolonged sunlight to prevent yellowing of the TPU.</li>
+          <li>Avoid direct contact with hand creams, sunscreens, and excessive heat.</li>
+        </ul>
+      </div>
+      <div class="fineprint-col">
+        <h4>What's in the Box</h4>
+        <ul>
+          <li>One Case Culture flexi case in your selected design and device size.</li>
+          <li>Gift packaging available as an add-on at checkout.</li>
+          <li>Production typically takes a few business days before shipping.</li>
+          <li>Standard delivery times vary by destination — full details at checkout.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="artists">
+  <div class="artists">
+    <div class="artists-header">
+      <div class="section-label">Behind the Designs</div>
+      <h2 class="section-title">The hands behind <em>the work.</em></h2>
+    </div>
+
+    <div class="artist-grid">
+
+      <div class="artist-card">
+        <div class="artist-portrait">01</div>
+        <div class="artist-name">Wildstyle</div>
+        <div class="artist-location">Tag Series</div>
+        <p class="artist-bio">"Letters layered like sediment. Every drip is a decision left in the open. This one is for the back walls and the fire escapes."</p>
+      </div>
+
+      <div class="artist-card">
+        <div class="artist-portrait">02</div>
+        <div class="artist-name">Worldwide</div>
+        <div class="artist-location">NYC Series</div>
+        <p class="artist-bio">"NYC. Worldwide. Rare. The piece is a postcard from every block that ever raised someone with a can in their hand."</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="faq">
+    <div class="faq-header">
+      <div class="section-label">Frequently Asked</div>
+      <h2 class="section-title">Good questions. <em>Straight answers.</em></h2>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What material is the case made of?</div>
+      <div class="faq-a">Our cases are made from premium-grade TPU (thermoplastic polyurethane) — a flexible, impact-resistant material with strong shock absorption. It's designed to take everyday drops and tears without damage.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Will it work with wireless charging?</div>
+      <div class="faq-a">Yes. The Flexi Case is slim enough to support wireless charging — just place your phone on a Qi-compatible pad without removing the case.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Which phones are supported?</div>
+      <div class="faq-a">We support a broad range of recent iPhone and Samsung Galaxy models. The exact list of compatible devices is shown on each product page — select your model at checkout.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How long does shipping take?</div>
+      <div class="faq-a">Production usually takes a few business days, since each case is printed to order. After production, shipping times vary based on your destination — exact delivery estimates appear at checkout.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How do I clean my case?</div>
+      <div class="faq-a">Use a damp cotton or microfiber cloth. For tougher grime, add a small drop of dish soap. Avoid alcohol-based cleaners, hand creams, and sunscreens, as these can damage the printed surface or yellow the TPU over time.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is the case certified safe?</div>
+      <div class="faq-a">Yes. The Flexi Case meets RoHS, REACH, and Intertek certification standards for restricted substances, including lead, cadmium, mercury, and Hexavalent Chromium content limits.</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-banner">
+  <h2>Get on the <em>list.</em></h2>
+  <p>New designs and restocks land in the inbox first. No spam — just the drop.</p>
+  <a href="#" class="btn btn-primary">Join the List</a>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>CASE CULTURE</h3>
+      <p>Premium phone cases featuring original street art. Flexible TPU construction. Made for the people who notice the wall before the building.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#shop">All Designs</a></li>
+        <li><a href="#shop">Wildstyle</a></li>
+        <li><a href="#shop">Worldwide</a></li>
+        <li><a href="#shop">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>The Brand</h4>
+      <ul>
+        <li><a href="#specs">Materials</a></li>
+        <li><a href="#artists">Designs</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#">Wholesale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Care Guide</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CASE CULTURE — ALL RIGHTS RESERVED</span>
+    <span>PREMIUM ACCESSORIES · STREET ART REBORN</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
